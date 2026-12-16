@@ -1,10 +1,28 @@
+# Dependencies and build output
 node_modules/
 dist/
 site-dist/
-*.log
-.DS_Store
+*.tgz
+
+# Local data (collector databases, panel demo)
 data/
 *.sqlite
 *.sqlite-*
-test-results/
+
+# Secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and test output
+*.log
+test-results/
+playwright-report/
+coverage/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
