@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTurb · basic</title>
+  <style>body{margin:0;font-family:system-ui;background:#f8fafc;color:#0f141b}main{max-width:860px;margin:40px auto;padding:0 20px}</style>
+</head>
+<body>
+  <main>
+    <h1>Watch the presentation</h1>
+    <!-- Build first (npm run build), then serve the repository root: npx vite --open /examples/basic.html -->
+    <div data-openturb-player="example-basic"
+         data-src="/site/public/media/hls/index.m3u8"
+         data-config='{"autoplay": true, "resume": true, "poster": "/site/public/media/poster.jpg"}'
+         style="aspect-ratio:16/9"></div>
+  </main>
+  <script src="/dist/openturb.min.js" defer></script>
+</body>
+</html>

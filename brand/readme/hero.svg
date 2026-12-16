@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="OpenTurb: the open-source video sales letter player">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#0A0A0B" stroke-opacity=".045"/>
+    </pattern>
+    <radialGradient id="fade" cx=".5" cy="0" r="1"><stop offset=".2" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="gridmask"><rect width="1280" height="460" fill="url(#fade)"/></mask>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="77"/></filter>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0A0A0B" flood-opacity=".10"/></filter>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A3E635"/><stop offset="1" stop-color="#65A30D"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A3E635"/><stop offset="1" stop-color="#65A30D"/></linearGradient>
+    <style>
+      .sans { font-family: Geist, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      .grow { animation: grow 6s cubic-bezier(.2,.9,.3,1) infinite; transform-box: fill-box; transform-origin: left; }
+      @keyframes grow { 0% { transform: scaleX(0); } 70%,100% { transform: scaleX(1); } }
+      .pulse { animation: pulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes pulse { 50% { opacity: .55; } }
+    </style>
+  </defs>
+  <rect width="1280" height="460" fill="#F7F7F4"/>
+  <g filter="url(#soft)">
+    <ellipse cx="1049.6" cy="23" rx="332.8" ry="253.00000000000003" fill="#C4F542" fill-opacity=".55"/>
+    <ellipse cx="64" cy="437" rx="256" ry="207" fill="#D9F99D" fill-opacity=".6"/>
+  </g>
+  <rect width="1280" height="460" fill="url(#grid)" mask="url(#gridmask)"/>
+  
+  <g transform="translate(64 52) scale(0.53125)">
+    <rect width="64" height="64" rx="16" fill="#fff"/>
+    <rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#0A0A0B" stroke-opacity=".10"/>
+    <path d="M32 11a21 21 0 1 1-20.6 16.9" fill="none" stroke="url(#arc)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M27 22.2v19.6c0 1 1.1 1.6 1.9 1.1l15.2-9.8c.8-.5.8-1.7 0-2.2L28.9 21.1c-.8-.5-1.9.1-1.9 1.1Z" fill="#0A0A0B"/>
+  </g>
+  <rect x="156" y="67" width="43" height="10" fill="#C4F542"/>
+  <text x="110" y="76" class="sans" font-size="21" font-weight="500" letter-spacing="-.6" fill="#0A0A0B">OpenTurb</text>
+  <rect x="1048" y="50" width="154" height="28" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" filter="url(#lift)" /><text x="1125" y="68.32" class="mono" font-size="12" fill="#5B5B63" text-anchor="middle" letter-spacing="0.6">MIT · OPEN SOURCE</text>
+  <text x="60" y="214" class="sans" font-size="76" font-weight="200" letter-spacing="-4" fill="#0A0A0B">The video player</text>
+  <rect x="134" y="270" width="326" height="22" fill="#C4F542"/>
+  <text x="60" y="292" class="sans" font-size="76" font-weight="200" letter-spacing="-4" fill="#0A0A0B">for <tspan font-weight="300">sales letters</tspan>.</text>
+  <text x="64" y="352" class="sans" font-size="21" font-weight="300" fill="#5B5B63" letter-spacing="-.2">Smart progress · muted autoplay hook · timed CTAs · honest analytics</text>
+  <text x="64" y="408" class="mono" font-size="12" fill="#8E8E96" letter-spacing="2.4">MARCOSMIDNIGHT.COM</text>
+
+  <!-- player, framed in glass like the landing page -->
+  <g transform="translate(784 112)">
+    <rect x="0" y="0" width="440" height="262" rx="26" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" filter="url(#lift)" />
+    <rect x="9" y="9" width="422" height="236" rx="19" fill="#1A1F16"/>
+    <rect x="9" y="9" width="422" height="236" rx="19" fill="url(#arc)" fill-opacity=".18"/>
+    <g class="pulse"><rect x="80" y="74" width="280" height="96" rx="16" fill="#C4F542"/></g>
+    <path d="M112 112h8l10-8v28l-10-8h-8z" fill="#0A0A0B"/>
+    <path d="M136 113a10 10 0 0 1 0 14M140 108a16 16 0 0 1 0 24" fill="none" stroke="#0A0A0B" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="160" y="116" class="sans" font-size="15" font-weight="500" fill="#0A0A0B">Your video has started</text>
+    <text x="160" y="137" class="sans" font-size="14" font-weight="400" fill="#0A0A0B" fill-opacity=".75">Click to listen</text>
+    <rect x="9" y="239" width="422" height="6" fill="#fff" fill-opacity=".18"/>
+    <rect x="9" y="239" width="270" height="6" fill="#C4F542" class="grow"/>
+  </g>
+  <rect x="838" y="396" width="102" height="28" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" filter="url(#lift)" /><text x="889" y="414.32" class="mono" font-size="12" fill="#4D7C0F" text-anchor="middle" letter-spacing="0.6">seek 0.2 s</text><rect x="956" y="396" width="102" height="28" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" filter="url(#lift)" /><text x="1007" y="414.32" class="mono" font-size="12" fill="#4D7C0F" text-anchor="middle" letter-spacing="0.6">play 0.0 s</text><rect x="1074" y="396" width="110" height="28" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" filter="url(#lift)" /><text x="1129" y="414.32" class="mono" font-size="12" fill="#4D7C0F" text-anchor="middle" letter-spacing="0.6">ready 0.0 s</text>
+</svg>

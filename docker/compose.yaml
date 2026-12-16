@@ -1,0 +1,18 @@
+services:
+  collector:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      # Set your own token, or read the generated one from `docker compose logs`.
+      OPENTURB_ADMIN_TOKEN: ${OPENTURB_ADMIN_TOKEN:-}
+      # Comma-separated origins of the pages that embed the player.
+      OPENTURB_ORIGINS: ${OPENTURB_ORIGINS:-}
+      OPENTURB_RETENTION_DAYS: ${OPENTURB_RETENTION_DAYS:-400}
+    volumes:
+      - openturb:/data
+volumes:
+  openturb:

@@ -1,0 +1,52 @@
+{
+  "name": "openturb",
+  "version": "0.1.0",
+  "description": "Open-source video sales letter (VSL) player: smart progress bar, muted autoplay hook, resume, timed CTAs and privacy-friendly retention analytics.",
+  "keywords": ["vsl", "video", "player", "hls", "video-sales-letter", "smart-progress", "retention", "analytics", "landing-page", "web-component"],
+  "license": "MIT",
+  "author": "Marcos Midnight <marsantosandr@icloud.com> (https://marcosmidnight.com)",
+  "homepage": "https://github.com/marcos-midnight/openturb#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/marcos-midnight/openturb.git" },
+  "bugs": { "url": "https://github.com/marcos-midnight/openturb/issues" },
+  "type": "module",
+  "main": "./dist/openturb.js",
+  "module": "./dist/openturb.js",
+  "types": "./dist/types/index.d.ts",
+  "unpkg": "./dist/openturb.min.js",
+  "jsdelivr": "./dist/openturb.min.js",
+  "exports": {
+    ".": { "types": "./dist/types/index.d.ts", "import": "./dist/openturb.js" },
+    "./embed": "./dist/openturb.min.js",
+    "./collector": "./server/collector.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": { "openturb-collector": "server/cli.mjs" },
+  "files": ["dist", "server/*.mjs", "!server/*.test.mjs", "server/dashboard.html", "server/loader.js", "server/admin", "LICENSE", "docs/THIRD_PARTY_NOTICES.md", "README.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:lib && npm run build:embed && npm run build:types",
+    "build:lib": "vite build --mode lib",
+    "build:embed": "vite build --mode embed",
+    "build:types": "tsc --noEmit false --declaration --emitDeclarationOnly --outDir dist/types && node -e \"require('fs').rmSync('dist/types/embed.d.ts')\"",
+    "build:site": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "collector": "node server/cli.mjs",
+    "media": "sh scripts/demo-media.sh",
+    "brand": "node scripts/render-brand.mjs",
+    "banners": "node scripts/readme-banners.mjs",
+    "metrics": "node scripts/demo-metrics.mjs",
+    "panel:demo": "node scripts/panel-demo.mjs"
+  },
+  "dependencies": {
+    "hls.js": "^1.6.13"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.6"
+  }
+}

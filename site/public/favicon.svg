@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>OpenTurb</title>
+  <defs>
+    <linearGradient id="ot-arc" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A3E635"/>
+      <stop offset="1" stop-color="#65A30D"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#FFFFFF"/>
+  <rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#0A0A0B" stroke-opacity=".12"/>
+  <!-- The ring is the smart progress bar: it surges first, then glides. -->
+  <path d="M32 11a21 21 0 1 1-20.6 16.9" fill="none" stroke="url(#ot-arc)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M27 22.2v19.6c0 1 1.1 1.6 1.9 1.1l15.2-9.8c.8-.5.8-1.7 0-2.2L28.9 21.1c-.8-.5-1.9.1-1.9 1.1Z" fill="#0A0A0B"/>
+</svg>

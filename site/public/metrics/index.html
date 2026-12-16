@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTurb · Analytics demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFFFF'/%3E%3Cpath d='M32 10a22 22 0 1 1-21.5 17.3' fill='none' stroke='%2365A30D' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M27 22.5v19l15-9.5z' fill='%230A0A0B'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#F7F7F4;--surface:rgba(255,255,255,.62);--surface-high:rgba(255,255,255,.85);--fg:#0A0A0B;--muted:#5B5B63;--subtle:#8E8E96;--line:rgba(10,10,11,.10);--line-soft:rgba(10,10,11,.06);--lime:#C4F542;--accent:#65A30D;--s2:#A1A1AA;--r:22px;color-scheme:light;
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(10,10,11,.05),0 24px 48px -28px rgba(10,10,11,.22);--blur:saturate(180%) blur(22px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--fg);font:300 14px/1.55 Geist,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(40vmax 30vmax at 85% -5%,rgba(196,245,66,.45),transparent 70%),radial-gradient(30vmax 26vmax at 0% 100%,rgba(217,249,157,.45),transparent 70%),var(--bg);background-attachment:fixed}
+header{position:sticky;top:14px;z-index:5;max-width:1180px;margin:14px auto 0;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 18px;border-radius:999px;
+  background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);border:1px solid rgba(255,255,255,.85)}
+header strong{font-size:16px;font-weight:500;letter-spacing:-.03em}header strong span{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+header .sp{flex:1}
+main{max-width:1180px;margin:auto;padding:36px 0 80px;display:grid;gap:20px}
+@media(max-width:1220px){main,header{margin-inline:20px}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input,button{font:400 13px inherit;font-family:inherit;color:var(--fg);background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.85);box-shadow:var(--glass-shadow);border-radius:999px;padding:9px 16px}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 14px) 52%;background-size:4px 4px;background-repeat:no-repeat}
+button{cursor:pointer}button.primary{background:var(--fg);color:#fff;border-color:var(--fg);font-weight:400}
+#report{display:grid;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.tile,.card{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);border:1px solid rgba(255,255,255,.85);border-radius:var(--r)}
+.tile{padding:20px 22px}
+.tile b{display:block;font-size:32px;font-weight:200;letter-spacing:-.045em;line-height:1.2;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tile small,.muted{color:var(--muted);font-size:12px}
+.card{padding:26px 28px}
+.card h2{margin:0 0 4px;font-size:17px;font-weight:400;letter-spacing:-.02em}.card p{margin:0 0 16px;color:var(--subtle);font-size:13px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--surface-high);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:9px 12px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);box-shadow:var(--glass-shadow)}
+.tip b{font-weight:500}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid var(--line-soft)}th{color:var(--subtle);font-weight:400;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.login{max-width:420px;margin:12vh auto;display:grid;gap:12px}
+.empty{padding:48px;text-align:center;color:var(--muted)}
+.link{background:none;border:0;box-shadow:none;color:var(--fg);padding:6px 12px;font-size:12px;border-radius:999px}.link:hover{background:var(--surface-high)}
+.demo-note{max-width:1180px;margin:20px auto 0;padding:12px 20px;border-radius:999px;background:var(--lime);color:var(--fg);font-size:13px;font-weight:300}.demo-note b{font-weight:500}@media(max-width:1220px){.demo-note{margin-inline:20px}}.demo-note a{color:inherit;font-weight:600;margin-left:6px}#logout{display:none}
+</style>
+</head>
+<body>
+<header>
+  <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FFFFFF" stroke="#0A0A0B" stroke-opacity=".12"/><path d="M32 10a22 22 0 1 1-21.5 17.3" fill="none" stroke="#65A30D" stroke-width="6" stroke-linecap="round"/><path d="M27 22.5v19l15-9.5z" fill="#0A0A0B"/></svg>
+  <strong>Open<span>Turb</span> analytics</strong>
+  <span class="sp"></span>
+  <button id="logout" class="link" hidden>Sign out</button>
+</header>
+<div class="demo-note" data-pt="<b>Dados de demonstração.</b> Visitas simuladas à VSL de exemplo de 16 segundos da página inicial, agregadas pelo coletor real do OpenTurb. <a href='../index.html'>← Voltar ao site</a>"><b>Demo data.</b> Simulated visits to the 16-second example VSL on the home page, aggregated by the real OpenTurb collector. <a href="../index.html">← Back to the site</a></div>
+<script data-note>{const n=document.currentScript.previousElementSibling,l=localStorage.getItem("openturb-site-lang")||navigator.language;if(l.toLowerCase().startsWith("pt"))n.innerHTML=n.dataset.pt;}</script>
+<main id="app"></main>
+<script>
+sessionStorage.setItem("openturb-token", "demo");
+const demoData = fetch("data.json").then((r) => r.json());
+const json = (body) => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
+window.fetch = async (input) => {
+  const d = await demoData, url = new URL(String(input), location.href);
+  if (url.pathname.endsWith("/api/videos")) return json({ videos: d.videos });
+  const ago = (Date.now() - Date.parse(url.searchParams.get("from"))) / 864e5;
+  const days = [1,7,30,90,365].reduce((a, b) => (Math.abs(b - ago) < Math.abs(a - ago) ? b : a));
+  return json(d.stats[days + "|" + (url.searchParams.get("source") || "")] || d.stats[days + "|"]);
+};
+</script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const app = $("#app");
+const fmt = {
+  n: (v) => Math.round(v).toLocaleString(),
+  pct: (v) => (v * 100).toFixed(1) + "%",
+  time: (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; },
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let token = sessionStorage.getItem("openturb-token") || "";
+const api = async (path) => {
+  const r = await fetch(path, { headers: { Authorization: "Bearer " + token } });
+  if (r.status === 401) { sessionStorage.removeItem("openturb-token"); token = ""; login("Invalid token."); throw Error("unauthorized"); }
+  if (!r.ok) throw Error((await r.json()).error || r.statusText);
+  return r.json();
+};
+const base = location.pathname.replace(/\/dashboard\/?$/, "");
+
+function login(message = "") {
+  $("#logout").hidden = true;
+  app.innerHTML = `<form class="login card"><h2>Sign in</h2><p>Paste the admin token printed when the collector started (or your <code>OPENTURB_ADMIN_TOKEN</code>).</p>
+    <input name="t" type="password" autocomplete="current-password" placeholder="Admin token" required><button class="primary">Open dashboard</button><small class="muted">${esc(message)}</small></form>`;
+  $("form").onsubmit = (e) => { e.preventDefault(); token = e.target.t.value.trim(); sessionStorage.setItem("openturb-token", token); start(); };
+}
+$("#logout").onclick = () => { sessionStorage.removeItem("openturb-token"); token = ""; login(); };
+
+async function start() {
+  const { videos } = await api(base + "/api/videos");
+  $("#logout").hidden = false;
+  if (!videos.length) { app.innerHTML = `<div class="card empty">No sessions yet. Point a player's <code>tracking.endpoint</code> at <code>${esc(location.origin + base)}</code> and play a video.</div>`; return; }
+  app.innerHTML = `<div class="filters">
+      <select id="vsl" aria-label="Video">${videos.map((v) => `<option value="${esc(v.vsl)}">${esc(v.vsl)} · ${fmt.n(v.sessions)} sessions</option>`).join("")}</select>
+      <select id="period" aria-label="Period"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select>
+      <select id="source" aria-label="Source"><option value="">All sources</option></select>
+    </div><div id="report"></div>`;
+  ["vsl", "period", "source"].forEach((id) => ($("#" + id).onchange = (e) => { if (e.target.id !== "source") $("#source").value = ""; load(); }));
+  load();
+}
+
+async function load() {
+  const days = Number($("#period").value);
+  const q = new URLSearchParams({ vsl: $("#vsl").value, from: new Date(Date.now() - days * 864e5).toISOString() });
+  if ($("#source").value) q.set("source", $("#source").value);
+  const s = await api(base + "/api/stats?" + q);
+  if (!$("#source").value) {
+    $("#source").innerHTML = `<option value="">All sources</option>` + s.sources.map((x) => `<option value="${esc(x.name === "(none)" ? "" : x.name)}">${esc(x.name)}</option>`).filter((o) => !o.includes('value=""')).join("");
+  }
+  const t = s.totals;
+  $("#report").innerHTML = `
+    <div class="kpis">
+      ${[["Sessions", fmt.n(t.sessions), fmt.n(t.visitors) + " visitors"], ["Play rate", fmt.pct(t.play_rate), fmt.n(t.plays) + " plays"],
+         ["Avg. watch time", fmt.time(t.avg_watch_time), "per play"], ["Avg. watched", fmt.pct(t.avg_percent_watched), "of " + fmt.time(s.duration)],
+         ["Completion", fmt.pct(t.completion_rate), "reached 95%"], ["CTA clicks", fmt.n(t.clicks), fmt.pct(t.click_rate) + " of plays"]]
+        .map(([k, v, d]) => `<div class="tile"><small>${k}</small><b>${v}</b><small>${d}</small></div>`).join("")}
+    </div>
+    <section class="card"><div class="head"><div><h2>Audience retention</h2><p>Share of plays that watched each moment. Seeks are not counted as watching; replays count once.</p></div><button class="link" id="rt">View as table</button></div><div class="chart" id="retention"></div></section>
+    <section class="card"><div class="head"><div><h2>Sessions and plays per day</h2><p>UTC days.</p></div><div class="legend"><span><i style="background:var(--s2)"></i>Sessions</span><span><i style="background:var(--accent)"></i>Plays</span></div></div><div class="chart" id="daily"></div></section>
+    <div class="grid2">${table("Sources", s.sources)}${table("Campaigns", s.campaigns)}</div>
+    ${s.progress_profile ? `<p class="muted">Smart progress profile from ${fmt.n(s.progress_profile.samples)} visitors: surge ${fmt.time(s.progress_profile.surgeSeconds)} → ${s.progress_profile.targetPercent.toFixed(0)}%.</p>` : ""}`;
+  retentionChart($("#retention"), s);
+  dailyChart($("#daily"), s.daily);
+  $("#rt").onclick = () => {
+    const step = Math.max(1, Math.round(s.retention.length / 20));
+    $("#retention").innerHTML = `<table><tr><th>Moment</th><th>Watching</th></tr>${s.retention.filter((_, i) => i % step === 0).map((r) => `<tr><td>${fmt.time(r.at)}</td><td>${fmt.pct(r.share)}</td></tr>`).join("")}</table>`;
+  };
+}
+
+function table(title, rows) {
+  return `<section class="card"><h2>${title}</h2><p>Top ${rows.length}</p><table><tr><th>Name</th><th>Sessions</th><th>Play rate</th><th>Avg. watch</th><th>Completion</th><th>Clicks</th></tr>
+    ${rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${fmt.n(r.sessions)}</td><td>${fmt.pct(r.play_rate)}</td><td>${fmt.time(r.avg_watch_time)}</td><td>${fmt.pct(r.completion_rate)}</td><td>${fmt.n(r.clicks)}</td></tr>`).join("")}</table></section>`;
+}
+
+const W = 1000, H = 260, P = { l: 44, r: 16, t: 12, b: 28 };
+const NS = "http://www.w3.org/2000/svg";
+function frame(el, yTicks, yFmt, xTicks) {
+  const grid = yTicks.map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${v.y}" y2="${v.y}" stroke="var(--line-soft)"/><text x="${P.l - 8}" y="${v.y + 4}" text-anchor="end" fill="var(--subtle)" font-size="11">${yFmt(v.v)}</text>`).join("");
+  const xs = xTicks.map((v) => `<text x="${v.x}" y="${H - 8}" text-anchor="middle" fill="var(--subtle)" font-size="11">${esc(v.label)}</text>`).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${grid}${xs}<g class="marks"></g><line class="cross" y1="${P.t}" y2="${H - P.b}" stroke="var(--line)" visibility="hidden"/><rect class="hit" x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  return { svg: $("svg", el), marks: $(".marks", el), cross: $(".cross", el), hit: $(".hit", el), tip: $(".tip", el) };
+}
+function hover(el, f, count, xOf, html) {
+  const move = (e) => {
+    const box = f.svg.getBoundingClientRect();
+    const x = (e.clientX - box.left) * W / box.width;
+    let i = 0, best = Infinity;
+    for (let k = 0; k < count; k++) { const d = Math.abs(xOf(k) - x); if (d < best) [best, i] = [d, k]; }
+    f.cross.setAttribute("x1", xOf(i)); f.cross.setAttribute("x2", xOf(i)); f.cross.setAttribute("visibility", "visible");
+    f.tip.hidden = false; f.tip.innerHTML = html(i);
+    f.tip.style.left = (xOf(i) * box.width / W) + "px"; f.tip.style.top = (P.t * box.height / H + 40) + "px";
+  };
+  f.hit.addEventListener("pointermove", move);
+  f.hit.addEventListener("pointerleave", () => { f.tip.hidden = true; f.cross.setAttribute("visibility", "hidden"); });
+}
+
+function retentionChart(el, s) {
+  const pts = s.retention;
+  if (!s.totals.plays || !s.duration) { el.innerHTML = `<div class="empty">No plays in this period.</div>`; return; }
+  const x = (at) => P.l + (at / s.duration) * (W - P.l - P.r), y = (v) => P.t + (1 - v) * (H - P.t - P.b);
+  const xt = Array.from({ length: 6 }, (_, i) => ({ x: x(s.duration * i / 5), label: fmt.time(s.duration * i / 5) }));
+  const f = frame(el, [0, .25, .5, .75, 1].map((v) => ({ v, y: y(v) })), (v) => v * 100 + "%", xt);
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${x(p.at).toFixed(1)},${y(p.share).toFixed(1)}`).join("");
+  f.marks.innerHTML = `<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C4F542" stop-opacity=".55"/><stop offset="1" stop-color="#C4F542" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line}L${x(pts.at(-1).at)},${y(0)}L${x(pts[0].at)},${y(0)}Z" fill="url(#g)"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`;
+  hover(el, f, pts.length, (i) => x(pts[i].at), (i) => `<b>${fmt.time(pts[i].at)}</b><br><i style="background:var(--accent)"></i>${fmt.pct(pts[i].share)} still watching`);
+}
+
+function dailyChart(el, daily) {
+  if (!daily.length) { el.innerHTML = `<div class="empty">No sessions in this period.</div>`; return; }
+  const max = Math.max(1, ...daily.map((d) => d.sessions));
+  const n = daily.length;
+  const x = (i) => n === 1 ? (P.l + W - P.r) / 2 : P.l + 10 + i * (W - P.l - P.r - 60) / (n - 1), y = (v) => P.t + (1 - v / max) * (H - P.t - P.b);
+  const ticks = [0, .5, 1].map((k) => Math.round(max * k));
+  const every = Math.max(1, Math.ceil(n / 8));
+  const f = frame(el, [...new Set(ticks)].map((v) => ({ v, y: y(v) })), fmt.n, daily.flatMap((d, i) => (i % every ? [] : [{ x: x(i), label: d.day.slice(5) }])));
+  const path = (key) => daily.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(d[key]).toFixed(1)}`).join("");
+  const dots = (key, color) => n <= 31 ? daily.map((d, i) => `<circle cx="${x(i)}" cy="${y(d[key])}" r="4" fill="${color}" stroke="#fff" stroke-width="2"/>`).join("") : "";
+  f.marks.innerHTML = `<path d="${path("sessions")}" fill="none" stroke="var(--s2)" stroke-width="2"/>${dots("sessions", "var(--s2)")}
+    <path d="${path("plays")}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots("plays", "var(--accent)")}`;
+  hover(el, f, n, x, (i) => `<b>${daily[i].day}</b><br><i style="background:var(--s2)"></i>${fmt.n(daily[i].sessions)} sessions<br><i style="background:var(--accent)"></i>${fmt.n(daily[i].plays)} plays<br>${fmt.n(daily[i].clicks)} clicks`);
+}
+
+token ? start().catch(() => {}) : login();
+</script>
+</body>
+</html>

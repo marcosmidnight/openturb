@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTurb — the open-source VSL player</title>
+  <meta name="description" content="Open-source video sales letter player: smart progress bar, muted autoplay hook, resume prompt, timed CTAs and privacy-friendly retention analytics. One script tag. MIT licensed.">
+  <meta property="og:title" content="OpenTurb — the open-source VSL player">
+  <meta property="og:description" content="Smart progress bar, muted autoplay hook, resume, timed CTAs and retention analytics. One script tag. MIT.">
+  <meta property="og:image" content="social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F7F4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="OpenTurb home">
+      <img src="favicon.svg" width="26" height="26" alt="">
+      <span>Open<b>Turb</b></span>
+    </a>
+    <nav>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#metrics" data-i18n="nav.metrics">Analytics</a>
+      <a href="#progress" data-i18n="nav.progress">Smart progress</a>
+      <a href="#playground">Playground</a>
+      <a href="#install" data-i18n="nav.install">Install</a>
+      <a href="https://github.com/marcos-midnight/openturb/tree/main/docs" data-i18n="nav.docs">Docs</a>
+    </nav>
+    <div class="nav-end">
+      <button type="button" class="lang pill" id="lang" aria-label="Language / Idioma"><span data-l="en">EN</span><span data-l="pt-BR">PT</span></button>
+      <a class="gh pill" href="https://github.com/marcos-midnight/openturb">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow pill"><span class="dot"></span> <span data-i18n="hero.eyebrow">Open source · MIT</span> <span class="sep"></span> <span id="version">v0.1</span></p>
+        <h1 data-i18n-html="hero.title">The video player built for <em>sales letters</em>.</h1>
+        <p class="lead" data-i18n="hero.lead">Smart progress bar, muted-autoplay hook, resume prompt, timed calls-to-action and honest retention analytics. One script tag. Your videos, your data, no monthly fee.</p>
+        <div class="actions">
+          <a class="button primary" href="#install" data-i18n="hero.start">Get started</a>
+          <a class="button glass" href="https://github.com/marcos-midnight/openturb" data-i18n="hero.star">Star on GitHub</a>
+        </div>
+      </div>
+      <div class="hero-player">
+        <div class="player-frame">
+          <div id="hero-player" style="aspect-ratio:16/9"></div>
+        </div>
+        <div id="hero-cta" class="hero-cta" hidden>
+          <a class="button primary big" href="#install" data-openturb-cta="hero" data-i18n="hero.cta">Yes, I want it →</a>
+          <small data-i18n="hero.revealed">This button was revealed by the video at 0:12.</small>
+        </div>
+        <ul class="event-log" id="event-log" aria-live="polite" aria-label="Live player events"></ul>
+      </div>
+      <pre class="snippet glass" aria-label="Embed code"><code><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/npm/openturb/dist/openturb.min.js"</span> <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span>
+<span class="t">&lt;div</span> <span class="a">data-openturb-player</span>=<span class="s">"my-vsl"</span> <span class="a">data-src</span>=<span class="s">"/video/master.m3u8"</span><span class="t">&gt;&lt;/div&gt;</span></code></pre>
+    </section>
+
+    <section class="features" id="features">
+      <header class="section-head">
+        <p class="kicker" data-i18n="k.features">Features</p>
+        <h2 data-i18n="features.title">Everything a VSL needs. Nothing it doesn't.</h2>
+        <p class="section-lead" data-i18n="features.lead">Built from a player that runs real direct-response funnels, then extracted, cleaned up and opened.</p>
+      </header>
+      <div class="grid">
+        <article class="glass"><i class="pill">01</i><h3 data-i18n="f1.title">Smart progress bar</h3><p data-i18n="f1.text">Moves fast while viewers decide whether to stay, then glides. Mathematically smooth, always ends at 100%, and can learn the curve from your real audience.</p></article>
+        <article class="glass"><i class="pill">02</i><h3 data-i18n="f2.title">Muted autoplay hook</h3><p data-i18n="f2.text">Starts silently with a pulsing “your video has started — click to listen” card, then restarts from 0:00 with sound on the first click.</p></article>
+        <article class="glass"><i class="pill">03</i><h3 data-i18n="f3.title">Resume where they left</h3><p data-i18n="f3.text">Returning visitors choose between continuing and starting over. Finished viewers are offered a replay.</p></article>
+        <article class="glass"><i class="pill">04</i><h3 data-i18n="f4.title">Timed content</h3><p data-i18n="f4.text">Headlines, countdown hooks, images and CTA buttons that appear at exact moments — or reveal your page’s own checkout section.</p></article>
+        <article class="glass"><i class="pill">05</i><h3 data-i18n="f5.title">Locked timeline</h3><p data-i18n="f5.text">Hide seeking, block skip-ahead from keyboards and OS media keys, keep the narrative in order. Every control is optional.</p></article>
+        <article class="glass"><i class="pill">06</i><h3 data-i18n="f6.title">Honest retention analytics</h3><p data-i18n="f6.text">Counts only media that actually played. Seeks are not views, replays don’t inflate retention. Self-hosted collector with a built-in dashboard.</p></article>
+        <article class="glass"><i class="pill">07</i><h3 data-i18n="f7.title">HLS + MP4</h3><p data-i18n="f7.text">Adaptive streaming with hls.js (bandwidth-seeded start level, quality menu), native HLS on iOS, or a plain MP4 from any CDN.</p></article>
+        <article class="glass"><i class="pill">08</i><h3 data-i18n="f8.title">Drop-in anywhere</h3><p data-i18n-html="f8.text">Script tag, <code>&lt;openturb-player&gt;</code> web component or ES module. Shadow DOM keeps your page’s CSS out. Several players per page, SPAs included.</p></article>
+        <article class="glass"><i class="pill">09</i><h3 data-i18n="f9.title">Conversion events</h3><p data-i18n-html="f9.text">Fire Meta Pixel, GA4 or any tag on play, milestones, CTA clicks and completion. Any button with <code>data-openturb-cta</code> counts as a conversion.</p></article>
+        <article class="glass"><i class="pill">10</i><h3 data-i18n="f10.title">Accessible by default</h3><p data-i18n="f10.text">Keyboard operable, labelled controls, reduced motion respected. Captions, chapter menu, picture-in-picture and speed, each one optional.</p></article>
+        <article class="glass"><i class="pill">11</i><h3 data-i18n="f11.title">No lost views</h3><p data-i18n="f11.text">Batched while the page is open, sent with a beacon when it closes, saved locally and replayed on the next visit if the network fails.</p></article>
+        <article class="glass"><i class="pill">12</i><h3 data-i18n="f12.title">Safe configuration</h3><p data-i18n-html="f12.text">Every option is validated and clamped, <code>javascript:</code> URLs are dropped. Load options from JSON and preview safely inside page editors.</p></article>
+      </div>
+      <div class="details glass">
+        <h3 data-i18n="d.title">Also included</h3>
+        <dl>
+          <div><dt data-i18n="d1.t">Pause and end screens</dt><dd data-i18n="d1.d">Your own image over the video when it is paused or finished, like the offer.</dd></div>
+          <div><dt data-i18n="d2.t">Countdown hooks</dt><dd data-i18n-html="d2.d"><code>Offer ends in {5:00}</code> counts down while the video plays.</dd></div>
+          <div><dt data-i18n="d3.t">Persistent reveals</dt><dd data-i18n="d3.d">A section revealed by the video stays visible on later visits and can scroll into view.</dd></div>
+          <div><dt data-i18n="d4.t">Teaser loop</dt><dd data-i18n="d4.d">Loop a short window while muted, or use your own image as the autoplay card.</dd></div>
+          <div><dt data-i18n="d5.t">Smart pause</dt><dd data-i18n="d5.d">Pauses while the tab is hidden and continues when the visitor comes back.</dd></div>
+          <div><dt data-i18n="d6.t">Expand on play</dt><dd data-i18n="d6.d">Grows to full width on play, shrinks on pause, or scrolls itself into view.</dd></div>
+          <div><dt data-i18n="d7.t">Any format</dt><dd data-i18n="d7.d">16:9, vertical 9:16, 4:3, 3:4 and 1:1, with a solid or gradient accent.</dd></div>
+          <div><dt data-i18n="d8.t">Safe resume</dt><dd data-i18n="d8.d">Saved positions are ignored when you replace the video with one of a different length.</dd></div>
+          <div><dt data-i18n="d9.t">Stable progress</dt><dd data-i18n="d9.d">The adaptive curve is fixed at the first play, so the bar never jumps.</dd></div>
+          <div><dt data-i18n="d10.t">Protected collector</dt><dd data-i18n="d10.d">Admin token, origin allow-list, signed sessions, rate limits and automatic data expiry.</dd></div>
+          <div><dt data-i18n="d11.t">Every UTM, automatically</dt><dd data-i18n="d11.d">Source, campaign, medium, content, term and id are stored with each session.</dd></div>
+          <div><dt data-i18n="d12.t">Your own texts</dt><dd data-i18n="d12.d">One set of interface texts you can rewrite per embed. It never changes by visitor.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="metrics" id="metrics">
+      <header class="section-head">
+        <p class="kicker" data-i18n="k.metrics">Analytics</p>
+        <h2 data-i18n="metrics.title">See the exact second they leave.</h2>
+        <p class="section-lead" data-i18n="metrics.lead">The real collector, aggregating simulated visits to the 16-second VSL above. Retention is split by the video’s own chapters, so every drop has a cause.</p>
+      </header>
+      <div class="m-filters">
+        <div class="segmented pill" id="m-period" role="group" aria-label="Period"></div>
+        <div class="segmented pill" id="m-source" role="group" aria-label="Source"></div>
+      </div>
+      <div class="kpis" id="m-kpis"></div>
+      <figure class="m-card glass">
+        <figcaption><span data-i18n="metrics.retention">Audience retention</span><small data-i18n="metrics.retentionHint">Share of plays still watching at each moment</small></figcaption>
+        <div id="m-retention" class="m-chart"></div>
+      </figure>
+      <div class="m-row">
+        <figure class="m-card glass">
+          <figcaption><span data-i18n="metrics.daily">Sessions per day</span><small data-i18n="metrics.dailyHint">Sessions and plays, UTC days</small></figcaption>
+          <div id="m-daily" class="m-chart"></div>
+        </figure>
+        <figure class="m-card glass">
+          <figcaption><span data-i18n="metrics.sources">Sources</span><small data-i18n="metrics.sourcesHint">Who watches, and who clicks</small></figcaption>
+          <div id="m-sources"></div>
+        </figure>
+      </div>
+      <p class="m-more"><a class="button glass" href="metrics/index.html" data-i18n="metrics.full">Open the full dashboard →</a></p>
+    </section>
+
+    <section class="progress" id="progress">
+      <div>
+        <header class="section-head left">
+          <p class="kicker" data-i18n="k.progress">Smart progress</p>
+          <h2 data-i18n="progress.title">Why the bar speeds up first</h2>
+          <p class="section-lead" data-i18n-html="progress.lead">Most viewers leave in the first minute. A bar that crawls there tells them how long is left. OpenTurb’s surge curve fills <b id="pv-target">60%</b> of the bar in the first <b id="pv-seconds">30 s</b>, then advances at a steady pace to exactly 100% at the end. The join is C²-continuous, so nobody ever sees it change speed.</p>
+        </header>
+        <div class="sliders">
+          <label><span data-i18n="progress.window">Surge window</span> <input id="pv-s" type="range" min="5" max="120" value="30"> <output id="pv-s-out" class="pill">30 s</output></label>
+          <label><span data-i18n="progress.target">Bar at end of surge</span> <input id="pv-t" type="range" min="20" max="90" value="60"> <output id="pv-t-out" class="pill">60%</output></label>
+        </div>
+      </div>
+      <figure class="curve glass">
+        <div class="legend"><span><i class="surge"></i><span data-i18n="progress.surge">OpenTurb surge</span></span><span><i class="linear"></i><span data-i18n="progress.linear">Linear (media time)</span></span></div>
+        <div id="curve" class="curve-chart"></div>
+        <figcaption data-i18n="progress.caption">Visual progress for a 10-minute video. Hover to compare.</figcaption>
+      </figure>
+    </section>
+
+    <section class="playground" id="playground">
+      <header class="section-head">
+        <p class="kicker">Playground</p>
+        <h2 data-i18n="pg.title">Make it yours.</h2>
+        <p class="section-lead" data-i18n="pg.lead">Change options and copy the embed code. The preview never writes to storage or sends analytics.</p>
+      </header>
+      <div class="pg">
+        <form id="pg-form" class="pg-form glass">
+          <fieldset>
+            <legend data-i18n="pg.look">Look</legend>
+            <label class="row"><span data-i18n="pg.accent">Accent</span> <input type="color" name="color" value="#c4f542"></label>
+            <label class="row"><span data-i18n="pg.radius">Corner radius</span> <input type="range" name="radius" min="0" max="32" value="12"></label>
+            <label class="row"><span data-i18n="pg.ratio">Aspect ratio</span>
+              <select name="aspectRatio" class="pill"><option>16/9</option><option>9/16</option><option>4/3</option><option>1/1</option></select>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="pg.hooks">Hooks</legend>
+            <label class="check"><input type="checkbox" name="autoplay" checked> <span data-i18n="pg.autoplay">Muted autoplay hook</span></label>
+            <label class="check"><input type="checkbox" name="progress" checked> <span data-i18n="pg.progress">Progress bar</span></label>
+            <label class="row"><span data-i18n="pg.mode">Progress mode</span>
+              <select name="progressMode" class="pill"><option value="surge">Surge</option><option value="linear">Linear</option></select>
+            </label>
+            <label class="check"><input type="checkbox" name="resume"> <span data-i18n="pg.resume">Resume prompt</span></label>
+            <label class="check"><input type="checkbox" name="cta" checked> <span data-i18n="pg.cta">CTA at 0:12</span></label>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="pg.controls">Controls</legend>
+            <label class="check"><input type="checkbox" name="pause" checked> <span data-i18n="pg.pause">Allow pause</span></label>
+            <label class="check"><input type="checkbox" name="smallPlay" checked> <span data-i18n="pg.play">Play button</span></label>
+            <label class="check"><input type="checkbox" name="timeline"> <span data-i18n="pg.seek">Seek bar</span></label>
+            <label class="check"><input type="checkbox" name="showTime"> <span data-i18n="pg.time">Time</span></label>
+            <label class="check"><input type="checkbox" name="volume" checked> <span data-i18n="pg.volume">Volume</span></label>
+            <label class="check"><input type="checkbox" name="fullscreen" checked> <span data-i18n="pg.fullscreen">Fullscreen</span></label>
+            <label class="check"><input type="checkbox" name="speedControl"> <span data-i18n="pg.speed">Speed</span></label>
+            <label class="check"><input type="checkbox" name="pip"> <span data-i18n="pg.pip">Picture-in-picture</span></label>
+            <label class="check"><input type="checkbox" name="smartPause"> <span data-i18n="pg.smartPause">Pause in hidden tab</span></label>
+          </fieldset>
+        </form>
+        <div class="pg-preview">
+          <div id="pg-player" style="aspect-ratio:16/9"></div>
+          <div class="code glass">
+            <div class="code-head"><span data-i18n="pg.code">Embed code</span><button type="button" id="copy" class="pill" data-i18n="pg.copy">Copy</button></div>
+            <pre><code id="pg-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <header class="section-head">
+        <p class="kicker" data-i18n="k.install">Install</p>
+        <h2 data-i18n="install.title">Three ways in.</h2>
+        <p class="section-lead" data-i18n="install.lead">Pick the one that fits your stack. All of them are the same player.</p>
+      </header>
+      <div class="cols">
+        <article class="glass">
+          <h3><span class="step pill">1</span> Script tag</h3>
+          <p data-i18n-html="install.script">Paste anywhere. Every <code>[data-openturb-player]</code> is mounted, including ones added later.</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/openturb/dist/openturb.min.js" defer&gt;&lt;/script&gt;
+&lt;div data-openturb-player="launch-vsl"
+     data-src="https://cdn.example.com/vsl/master.m3u8"
+     data-config='{"autoplay":true,"timeline":false}'&gt;&lt;/div&gt;</code></pre>
+        </article>
+        <article class="glass">
+          <h3><span class="step pill">2</span> npm</h3>
+          <p data-i18n="install.npm">ES module with types. hls.js loads lazily, only for HLS sources.</p>
+<pre><code>npm install openturb
+
+import { mount } from "openturb";
+await mount(document.querySelector("#vsl"), {
+  id: "launch-vsl",
+  src: "/vsl/master.m3u8",
+  config: { autoplay: true, progressSurgeTarget: 65 },
+  tracking: { endpoint: "https://stats.example.com" },
+});</code></pre>
+        </article>
+        <article class="glass">
+          <h3><span class="step pill">3</span> <span data-i18n="install.analytics">Analytics</span></h3>
+          <p data-i18n="install.collector">Self-host the collector: Node ≥ 22, zero dependencies, SQLite. Dashboard included.</p>
+<pre><code>npx openturb-collector
+# or, from a clone
+docker compose -f docker/compose.yaml up -d</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-top">
+      <div class="brand"><img src="favicon.svg" width="22" height="22" alt=""><span>Open<b>Turb</b></span></div>
+      <ul class="contact" aria-label="Contact">
+        <li><a class="pill" href="https://marcosmidnight.com">marcosmidnight.com</a></li>
+        <li><a class="pill" href="mailto:marsantosandr@icloud.com">marsantosandr@icloud.com</a></li>
+        <li><a class="pill" href="https://wa.me/558299083115">WhatsApp +55 82 9908-3115</a></li>
+      </ul>
+    </div>
+    <p data-i18n-html="footer.text">MIT licensed. Made by <a href="https://marcosmidnight.com">Marcos Midnight</a>. Not affiliated with any commercial VSL platform.</p>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

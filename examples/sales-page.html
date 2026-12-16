@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTurb · página de vendas</title>
+  <style>
+    body{margin:0;font-family:system-ui;background:#fafaf7;color:#0a0a0b}
+    main{max-width:860px;margin:40px auto;padding:0 20px;text-align:center}
+    #checkout{display:none;margin-top:32px;padding:28px;border-radius:16px;background:#14181e}
+    #checkout a{display:inline-block;margin-top:12px;padding:16px 28px;border-radius:12px;background:#31c07a;color:#fff;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Assista antes que saia do ar</h1>
+    <div id="vsl" style="aspect-ratio:16/9"></div>
+
+    <!-- Hidden until the pitch: the player reveals it at 0:38 and remembers it. -->
+    <section id="checkout">
+      <h2>Oferta especial</h2>
+      <p>12x de R$ 49,70</p>
+      <a href="https://example.com/checkout" data-openturb-cta="sales">Quero garantir minha vaga</a>
+    </section>
+  </main>
+
+  <!-- Build first (npm run build), then serve the repository root: npx vite --open /examples/sales-page.html -->
+  <script src="/dist/openturb.min.js"></script>
+  <script>
+
+    // Fire your pixel when the viewer reaches the offer.
+    document.addEventListener("openturb:milestone", (e) => console.log("milestone", e.detail));
+
+    OpenTurb.mount(document.querySelector("#vsl"), {
+      id: "sales",
+      src: "/site/public/media/demo.mp4",
+      // Your own texts, written once: every visitor sees this same player.
+      messages: { watch: "Assistir ao vídeo", continueVideo: "Continuar vídeo", replay: "Assistir novamente" },
+      // tracking: { endpoint: "http://localhost:8787" },  // run `npm run collector`
+      config: {
+        autoplay: true,
+        autoplayTitle: "Seu vídeo já começou",
+        autoplaySubtitle: "Clique para ouvir",
+        autoplayInteraction: true,
+        timeline: false,
+        resume: true,
+        resumeMessage: "Você já começou a assistir este vídeo",
+        resumeContinue: "Continuar assistindo?",
+        resumeRestart: "Assistir do início?",
+        progressSurgeSeconds: 10,
+        progressSurgeTarget: 55,
+        markers: [{ name: "pitch", at: 38 }],
+        overlays: [
+          { id: "hook", kind: "hook", placement: "above", text: "Esta apresentação sai do ar em {10:00}", start: 0, fontSize: 18 },
+          { id: "checkout", kind: "reveal", selector: "#checkout", start: 38, persist: true, scroll: true },
+        ],
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .w{animation:ot-wave 2s infinite;opacity:0}.w2{animation-delay:.3s}.w3{animation-delay:.6s}
+    @keyframes ot-wave{0%{opacity:0}33%,66%{opacity:1}100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){.w{animation:none;opacity:1}}
+  </style>
+  <path d="M4 12h6l9-7v22l-9-7H4Z" fill="currentColor"/>
+  <path class="w" d="M25 11a7 7 0 0 1 0 10"/>
+  <path class="w w2" d="M30 7a13 13 0 0 1 0 18"/>
+  <path class="w w3" d="M35 3a19 19 0 0 1 0 26"/>
+  <path d="M3 3l42 26" stroke-width="2.8"/>
+</svg>
