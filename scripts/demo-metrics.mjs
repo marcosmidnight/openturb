@@ -103,7 +103,9 @@ let html = fs.readFileSync(out("server/dashboard.html"), "utf8")
   .replace("<title>OpenTurb · Analytics</title>", "<title>OpenTurb · Analytics demo</title>")
   .replace("</style>", ".demo-note{max-width:1180px;margin:20px auto 0;padding:12px 20px;border-radius:999px;background:var(--lime);color:var(--fg);font-size:13px;font-weight:300}.demo-note b{font-weight:500}@media(max-width:1220px){.demo-note{margin-inline:20px}}.demo-note a{color:inherit;font-weight:600;margin-left:6px}#logout{display:none}\n</style>")
   .replace('<main id="app">', banner + '\n<main id="app">')
-  .replace("<script>", shim + "\n<script>");
+  .replace("<script>", shim + "\n<script>")
+  // Microsoft Clarity for the published demo page only (not the collector's own dashboard).
+  .replace("</head>", `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu6jmby3ca");</script>\n</head>`);
 fs.writeFileSync(dir + "index.html", html);
 
 const t = stats["30|"].totals;
