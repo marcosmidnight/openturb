@@ -55,7 +55,7 @@ const social = page(1280, 640, `
     </div>
     <div class="thin" style="font-size:92px;margin-top:70px">The video player<br>built for <span class="mark-hl">sales letters</span>.</div>
     <div class="tag" style="font-size:25px;margin-top:34px;letter-spacing:-.01em">Smart progress · muted autoplay hook · resume · timed CTAs · honest analytics</div>
-    <div class="mono tag" style="margin-top:auto;font-size:16px;letter-spacing:.06em">github.com/marcos-midnight/openturb</div>
+    <div class="mono tag" style="margin-top:auto;font-size:16px;letter-spacing:.06em">github.com/marcosmidnight/openturb</div>
   </div>`);
 
 /** Screenshot the landing page player and the metrics demo (needs `npm run metrics && npm run build:site` first). */

@@ -8,7 +8,7 @@ import { defineConfig, type Plugin, type UserConfig } from "vite";
 //   vite build --mode embed   CDN script → dist/openturb.min.js
 
 const pkg = JSON.parse(fs.readFileSync(new URL("./package.json", import.meta.url), "utf8"));
-const banner = `/*! OpenTurb v${pkg.version} | MIT License | https://github.com/marcos-midnight/openturb */`;
+const banner = `/*! OpenTurb v${pkg.version} | MIT License | https://github.com/marcosmidnight/openturb */`;
 const define = { __OPENTURB_VERSION__: JSON.stringify(pkg.version) };
 const target = ["chrome90", "firefox90", "safari14", "edge90"];
 

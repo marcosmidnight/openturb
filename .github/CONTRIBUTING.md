@@ -5,7 +5,7 @@ Thanks for helping make OpenTurb better! Bug reports, translations, docs and cod
 ## Setup
 
 ```sh
-git clone https://github.com/marcos-midnight/openturb && cd openturb
+git clone https://github.com/marcosmidnight/openturb && cd openturb
 npm install
 npm run dev        # site + playground at http://localhost:5173
 ```

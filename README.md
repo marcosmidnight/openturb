@@ -6,9 +6,9 @@
 [![Node.js ≥ 22.13](https://img.shields.io/badge/node-%E2%89%A5%2022.13-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
 [![Runtime dependencies: 1](https://img.shields.io/badge/runtime%20deps-1%20(hls.js)-brightgreen)](package.json)
-[![Live demo](https://img.shields.io/badge/demo-live-ff5a1f)](https://marcos-midnight.github.io/openturb/)
+[![Live demo](https://img.shields.io/badge/demo-live-ff5a1f)](https://marcosmidnight.github.io/openturb/)
 
-**[Live demo](https://marcos-midnight.github.io/openturb/)** ·
+**[Live demo](https://marcosmidnight.github.io/openturb/)** ·
 [Options](docs/configuration.md) ·
 [API](docs/api.md) ·
 [Analytics](docs/analytics.md) ·
@@ -236,7 +236,7 @@ The collector also serves the player script at `/openturb.min.js` and a `/health
 <p align="center"><img src="site/public/dashboard.png" alt="OpenTurb dashboard with sample data" width="820"></p>
 
 > [!NOTE]
-> Try it without installing anything: the [metrics demo](https://marcos-midnight.github.io/openturb/metrics/) shows the real dashboard with simulated visits to the example VSL (`npm run metrics` regenerates it).
+> Try it without installing anything: the [metrics demo](https://marcosmidnight.github.io/openturb/metrics/) shows the real dashboard with simulated visits to the example VSL (`npm run metrics` regenerates it).
 
 See [analytics](docs/analytics.md) and the [wire protocol](docs/tracking-protocol.md) if you want to write your own backend.
 

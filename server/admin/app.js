@@ -19,7 +19,7 @@ const NAV = [
 /** Sidebar of the top-level sections. */
 export function mainNav(active) {
   return `${NAV.map(([key, href, ic, label]) => `<a class="nav${key === active ? " on" : ""}" href="${href}">${icon(ic)}${label}</a>`).join("")}
-    <a class="nav" href="https://github.com/marcos-midnight/openturb/tree/main/docs" target="_blank" rel="noopener">${icon("book")}Documentação</a>
+    <a class="nav" href="https://github.com/marcosmidnight/openturb/tree/main/docs" target="_blank" rel="noopener">${icon("book")}Documentação</a>
     <div class="grow"></div><div class="foot">OpenTurb ${esc(state.me?.version || "")}</div>`;
 }
 
